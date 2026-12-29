@@ -1,0 +1,42 @@
+:root { --bg:#f5f7fa; --card:#fff; --line:#dbe2ea; --text:#17212e; --dim:#586779; --accent:#0b5fae; --lab:#0d6b45; --labbg:#e3f4ec; --sim:#7a4b00; --simbg:#fdf0d8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width:960px; margin:0 auto; padding:24px 16px 48px; overflow-wrap:anywhere; }
+header { background:#102a43; color:#fff; border-radius:14px; padding:28px; }
+h1 { margin:0; font-size:32px; line-height:1.2; } .headline { font-size:19px; margin:6px 0; color:#a9d4ff; }
+header p { margin:4px 0; } .summary { white-space:pre-wrap; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; }
+.actions a, button { font:inherit; font-weight:600; border:0; border-radius:8px; padding:9px 16px; cursor:pointer; text-decoration:none; background:#fff; color:#102a43; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; }
+.tile { background:rgba(255,255,255,.1); border-radius:10px; padding:12px; } .tile b { display:block; font-size:24px; } .tile span { font-size:13px; color:#cfe0f3; }
+h2 { font-size:22px; margin:32px 0 4px; } h3 { font-size:18px; margin:0; } h4 { margin:12px 0 2px; font-size:14px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); }
+.note { color:var(--dim); font-size:14px; margin:4px 0 10px; } .pre { white-space:pre-wrap; margin:0; }
+article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin:12px 0; }
+.top { display:flex; gap:10px; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; }
+.badge { font-size:12px; font-weight:700; border-radius:99px; padding:2px 10px; white-space:nowrap; } .badge.lab { background:var(--labbg); color:var(--lab); } .badge.sim { background:var(--simbg); color:var(--sim); }
+.chips { list-style:none; display:flex; gap:6px; flex-wrap:wrap; padding:0; margin:10px 0; } .chips li { border:1px solid var(--line); border-radius:99px; padding:2px 10px; font-size:13px; }
+.two { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:0 12px; }
+.shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; } figure { margin:0; } img { max-width:100%; border:1px solid var(--line); border-radius:8px; } figcaption { font-size:13px; color:var(--dim); }
+.scroll { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+table { width:100%; border-collapse:collapse; font-size:14px; overflow-wrap:normal; } th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); }
+progress { width:100%; height:12px; }
+footer { color:var(--dim); font-size:13px; margin-top:32px; border-top:1px solid var(--line); padding-top:12px; }
+@media (max-width:520px) { header { padding:20px; } h1 { font-size:26px; } }
+.zoom { display:block; width:100%; padding:0; background:none; cursor:zoom-in; border-radius:8px; }
+.shots .zoom img { width:100%; height:200px; object-fit:contain; background:#eef1f5; display:block; }
+dialog { width:96vw; max-width:96vw; max-height:94vh; border:0; border-radius:12px; padding:14px; }
+dialog::backdrop { background:rgba(5,12,20,.85); }
+dialog button { border:1px solid var(--line); }
+.frame { overflow:auto; max-height:72vh; margin-top:10px; } .frame img { display:block; margin:auto; cursor:zoom-in; max-height:72vh; }
+dialog.actual .frame img { max-width:none; max-height:none; cursor:zoom-out; }
+@media screen and (max-width:640px) {
+  thead { display:none; } table, tbody, tr, td { display:block; }
+  tr { padding:8px 0; border-bottom:2px solid var(--line); } td { display:flex; justify-content:space-between; gap:16px; border:0; padding:3px 14px; text-align:right; }
+  td::before { content:attr(data-label); color:var(--dim); text-align:left; }
+}
+@media print {
+  .shots .zoom img { height:auto; } dialog { display:none; }
+  body { background:#fff; font-size:12px; } main { max-width:none; padding:0; }
+  header { background:#fff; color:#000; border:1px solid var(--line); } .headline, .tile span { color:#333; } .tile { border:1px solid var(--line); }
+  .actions button, .hint { display:none; } figure, tr { break-inside:avoid; } h2, h3, h4 { break-after:avoid; } .scroll { overflow:visible; }
+}
